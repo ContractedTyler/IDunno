@@ -2,20 +2,20 @@
 
 A browser-based, first-person grid dungeon crawler. Open `index.html` in a modern browser with internet access for the Three.js renderer and fonts.
 
-## Interface and portraits
+## Ancestries and portraits
 
-The character creator and party HUD use four side-by-side columns with larger text and horizontal scrolling on narrow screens. Portraits are inline SVG illustrations for each of the seven races, with distinct male and female compositions. Non-binary characters can select Practical or Regal portrait styling. Racial features are drawn over hair layers so elf ears, tiefling horns, avian beaks, and orc tusks remain visible.
+Dwarves and halflings have been removed and replaced with **Canines** and **Frogs**. Human, Elf, Tiefling, Avian, Orc, Canine, and Frog have independent stat and trap-sense profiles. Their portraits use separate, race-specific vector compositions rather than one human face with interchangeable accessories: the avian has a feathered crest and hooked beak, Tiefling has clearly defined swept horns and luminous eyes, Canines have a muzzle and upright ears, and Frogs have broad amphibian heads and protruding eyes. Male and female portrait illustrations vary in hair, face, and presentation. Non-binary characters can explicitly choose masculine or feminine portrait presentation. Racial features are drawn distinctly from hair so they remain legible.
 
-Decorative sconces flicker at the left and right screen margins. A flickering point light also illuminates the 3D dungeon.
+The party HUD and character creator display four horizontally aligned columns with larger text. On narrower screens the creator scrolls horizontally. Flickering torch sconces decorate the side margins, and the 3D torchlight flickers in the dungeon.
 
-## Audio
+## Darker soundtrack
 
-The game attempts to start its ominous synthesized title score at page load and retries on first interaction. Browser autoplay rules may keep audio silent until a click or keypress; this is enforced by browsers, not the game. The score uses deep sub-bass, resonant bell strikes and dissonant drones, with adaptive exploration, battle and boss motifs, plus synthesized action effects. Toggle audio at the lower right.
+The synthesized title score uses a lower, more dissonant bass drone, irregular heartbeat-like percussion, detuned string tones, and ominous bell clusters. Exploration, battle, level-up, game-over, and individual Circle boss themes are generated with Web Audio. Browsers can block audible autoplay until a user gesture; the game attempts playback on page load and resumes at the first click or keypress.
 
-## Playing
+## Start and controls
 
-Click **Descend into the depths**, create four characters, then click **Enter the depths**. Move with **W/S**, turn with **A/D**, strafe with **Q/E**, search with **C**, and disarm a sensed trap with **F**. Combat offers attacks, skills, spells, tonics, defense, dodge and revival. The party HUD displays health, focus, XP, level and weapon mastery. Wiping ends the run and provides a summary before returning to the title screen.
+Choose **Descend into the depths**, build four heroes, then choose **Enter the depths**. Move with **W/S**, turn with **A/D**, strafe with **Q/E**, search with **C**, and disarm a sensed trap with **F**. Combat offers attacks, skills, spells, tonics, defense, dodge, and revival. A party wipe shows a run summary before returning to the title screen.
 
-## Testing
+## Testing note
 
-Reviewed menu-state guards, character creation handlers, portrait layer ordering, and audio initialization/retry wiring. I could not run a real browser in this repository editing environment. Audible autoplay is subject to browser policy, and the first user gesture is the reliable way to enable synthesized audio.
+The ancestry selector, character attribute builder, portrait presentation selector, and title-to-creator button are wired in `index.html`. The GitHub editing environment does not provide a browser runtime for visual/audio playback tests. Web Audio autoplay depends on the browser's user-gesture policy.
