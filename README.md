@@ -1,38 +1,22 @@
 # Gloamward — The Ninefold Descent
 
-A browser-based, first-person, grid-based dungeon crawler with turn-based party combat. Open `index.html` in a modern browser with internet access; Three.js and fonts are loaded from CDNs.
+A browser-based, first-person, grid dungeon crawler. Open `index.html` in a modern browser with internet access (Three.js is loaded from a CDN). Start at the title screen, choose **Descend into the depths**, build four party members, and begin the run.
 
-## Nine Circle bosses
+## Start and run flow
 
-The keyed boss chamber on each generated floor summons one of nine Circle bosses, selected independently of the floor's descent order. Each has a distinct palette, persona, combat behavior, and special rules:
+The title button opens the character creator; **Enter the depths** starts a fresh run. The game synthesizes music and effects locally with Web Audio, so no sound assets need downloading. Browsers require a user gesture before audio can play: the first title-screen click unlocks the eerie title theme. Use the lower-right audio toggle to mute or resume.
 
-1. **Limbo — The Uncrowned:** drains focus.
-2. **Lust — The Gale-Bound:** sweeping force and paralysis.
-3. **Gluttony — The Maw Below:** regenerates and consumes supplies.
-4. **Greed — The Gilded Miser:** alternates a gilded guard and coin-stealing attacks.
-5. **Wrath — The Red Fury:** damage intensifies as its health falls.
-6. **Heresy — The Burning Heresiarch:** Magic attacks and lingering burn.
-7. **Violence — The Bloodroot Titan:** heavy Bash damage and bleeding.
-8. **Fraud — The Many-Faced:** feints, Pierce strikes, and paralysis.
-9. **Treachery — The Frozen Traitor:** guarded attacks and paralysis.
+Music adapts between the title's deep bell/drone, dungeon exploration, combat, a level-up fanfare, nine individual Circle boss themes, and the game-over lament. Sound effects cover attacks by damage type, hits, blocks, dodges, traps, disarming, chests, items, healing, and death.
 
-Circle identities are not tied to floor number. Floors are newly generated; the party is told whether to search a chest for the key or defeat a randomly selected key-carrier. A shop has a 5% initial chance; absent shops double the next floor's odds, while finding one resets the next floor's odds to 0% before the doubling sequence resumes.
-
-## Damage, combat FX, and status
-
-All attacks use one of **Slash**, **Bash**, **Pierce**, or **Magic** damage. Swords/axes slash, blunt weapons bash, pointed weapons pierce, and all offensive spells use Magic damage. Hit, miss, block, and critical outcomes get visible, color-coded impact effects; party and enemy actions use the same feedback system. Weapon mastery rises only through use by that character, to level 10.
-
-Slimes commonly defend; skeletons resist Slash; bats can poison or paralyze; spiders and wraiths also have distinct status attacks. Party skills, spells, weapons, and consumables can cause or cure ailments. Healing, buff, debuff, and escape items have their own visual effects; smoke bombs escape ordinary encounters, while the Circle Gate Charm is intended for boss-escape attempts.
-
-## Loot compendium
-
-The in-game compendium (**L**) lists all generated supplies and spells. Loot includes Small Tonic, Healing Draught, Phoenix Elixir, Focus Tea, Antidote, Wake Salts, Burn Salve, Hemostatic Gel, Panacea, Revive Draught, Ironbark Oil, Fleetfoot Tonic, Sharpening Stone, Ward Sigil, Bitter Dust, Binding Rune, Venom Vial, Ash Flask, Smoke Bomb, and Circle Gate Charm. Spells include Ember Bolt, Moon Arrow, Radiant Pulse, Iron Ward, Mending Light, Venom Hex, Frost Bind, and Cinder Wave. Chests and enemy drops generate loot; shops sell rotating stock.
+A party wipe ends the encounter and run. The game-over screen summarizes floor reached, duration, steps, encounters, kills, chests, disarmed traps, items, gold, and each hero's final level and weapon mastery. **Return to title** clears the party and run state so a new party can be created.
 
 ## Controls
 
 - **W / ↑**, **S / ↓** move; **A / D** turn; **Q / E** strafe.
-- **C** search a chest/shop or enter the keyed boss chamber.
-- **F** attempt to disarm an identified trap.
-- **L** open the item and boss compendium.
+- **C** search a chest, merchant tile, or keyed Circle chamber.
+- **F** attempt to disarm a detected trap.
+- Select battle actions from the combat panel. Spend level-up points from each character's card.
 
-Character XP, level-up attribute allocation, luck bonus points, race portraits, ailments, traps, party combat actions, and the per-character weapon mastery system remain part of the game.
+## Testing
+
+The title-to-creator-to-run and game-over-to-title transitions are wired to explicit button handlers, and keyboard movement is gated while menus are open. I could not launch a browser or run an automated browser test from the GitHub file-editing environment; please smoke-test in a modern browser with internet access, including enabling audio on the first click.
