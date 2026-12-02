@@ -1,17 +1,19 @@
 # Gloamward — The Ninefold Descent
 
-Open `index.html` in a modern browser. The start menu and character creator are implemented without external script modules: clicking **Descend into the depths** synchronously reveals four character forms, and **Enter the depths** starts a Canvas-based first-person dungeon. Errors on startup are not dependent on Three.js imports or network requests.
+Open `index.html` in a modern browser. This compact build uses plain Canvas and Web Audio APIs rather than imported modules.
 
-## Start and audio
+## Character creation and start
 
-The game transition happens synchronously from the button click; audio initialization is independent and cannot block it. Web Audio is started from the same user gesture, which is the browser-compatible way to unlock sound. Use the audio toggle if needed. The synthesized score includes ominous title drones, exploration, battle, and game-over motifs.
+The title button opens a four-member creator synchronously. Each character has race, calling, weapon, gender, portrait, and **eight allocatable attribute points** (STR, DEX, INT, VIT, WIS, LUK). The plus and minus controls update the available-point count and enforce the eight-point budget. Clicking **Enter the depths** creates the party and starts a fresh run.
 
-## Controls
+## Fixed null-element startup issue
 
-W/S move, A/D turn, Q/E strafe, and C search. Walking into a nearby monster starts turn-based combat with Attack, Defend, Dodge, and Tonic actions.
+All elements used during game initialization and start are checked at initialization, including the gold display that start/gameplay updates. The in-game gold element is now explicitly present in the HUD. Missing DOM elements surface a visible diagnostic rather than an unhelpful null-property error.
 
-The creator supports four party members, seven races (Human, Elf, Tiefling, Avian, Orc, Canine, and Frog), gender, four callings, and eight weapon choices. The game uses an in-file ray-cast canvas renderer, so the primary start path does not rely on remote libraries.
+## Audio and controls
+
+Audio starts from the title-button gesture where browser policy permits; use the audio toggle if needed. W/S move, A/D turn, Q/E strafe, and C searches. Combat begins when you approach an enemy.
 
 ## Verification
 
-The title click handler synchronously hides the title and renders the creator. The party-start click handler creates four heroes and enters gameplay. Both handlers are installed with direct `onclick` assignments in a plain inline script; audio promises are not awaited before either transition. A browser runtime is not available in this repository editing environment, so actual playback still needs testing in the user's browser.
+The creator stat buttons are generated for every member; their handler adjusts that member's allocation and remaining points. Startup performs a required-element check before enabling the UI. A real browser test is still needed for device-specific Web Audio autoplay behavior.
