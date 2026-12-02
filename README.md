@@ -1,23 +1,17 @@
 # Gloamward — The Ninefold Descent
 
-A no-build, first-person dungeon crawler. Open `index.html` in a modern browser. Rendering, controls, and audio use built-in Canvas and Web Audio APIs, with no external JavaScript modules.
+Open `index.html` in a modern browser. The start menu and character creator are implemented without external script modules: clicking **Descend into the depths** synchronously reveals four character forms, and **Enter the depths** starts a Canvas-based first-person dungeon. Errors on startup are not dependent on Three.js imports or network requests.
 
-## Start flow
+## Start and audio
 
-The title screen is rendered immediately. Clicking **Descend into the depths** synchronously hides the title and opens the party creator; audio initialization runs separately and cannot delay the menu transition. **Enter the depths** creates the four-person party and starts the dungeon. Startup exceptions are shown on-screen and logged.
-
-## Audio
-
-The title, exploration, battle, and game-over score is synthesized locally. Browser autoplay policies can prevent audio before a user gesture; clicking the title button creates/resumes the audio context from that interaction. The audio toggle retries initialization.
+The game transition happens synchronously from the button click; audio initialization is independent and cannot block it. Web Audio is started from the same user gesture, which is the browser-compatible way to unlock sound. Use the audio toggle if needed. The synthesized score includes ominous title drones, exploration, battle, and game-over motifs.
 
 ## Controls
 
-- **W/S** move, **A/D** turn, **Q/E** strafe.
-- Walking close to an enemy begins turn-based combat. Choose Attack, Defend, Dodge, or Tonic.
-- **C** searches when no enemy is nearby.
+W/S move, A/D turn, Q/E strafe, and C search. Walking into a nearby monster starts turn-based combat with Attack, Defend, Dodge, and Tonic actions.
 
-The creator provides four party slots, seven races (Human, Elf, Tiefling, Avian, Orc, Canine, Frog), gender and non-binary portrait presentation, four callings, and eight weapon choices. The first-person canvas ray-casts a compact grid dungeon. A party wipe presents a summary and return-to-title button.
+The creator supports four party members, seven races (Human, Elf, Tiefling, Avian, Orc, Canine, and Frog), gender, four callings, and eight weapon choices. The game uses an in-file ray-cast canvas renderer, so the primary start path does not rely on remote libraries.
 
 ## Verification
 
-The game-start path no longer awaits audio before switching screens. Both UI transitions use direct, non-module click listeners, and external imports/fetches are not required. I have reviewed the start flow in code; this environment does not provide an interactive browser runtime for an end-to-end click/audio playback test.
+The title click handler synchronously hides the title and renders the creator. The party-start click handler creates four heroes and enters gameplay. Both handlers are installed with direct `onclick` assignments in a plain inline script; audio promises are not awaited before either transition. A browser runtime is not available in this repository editing environment, so actual playback still needs testing in the user's browser.
