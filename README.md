@@ -1,19 +1,15 @@
 # Gloamward — The Ninefold Descent
 
-Open `index.html` in a modern browser. This build uses plain Canvas and Web Audio rather than external JavaScript modules.
+Open `index.html` in a modern browser. This build uses Canvas and Web Audio rather than external JavaScript modules.
 
-## Character creation
+## Party creator and combat
 
-The title button opens a four-member creator. Every character independently receives eight spendable bonus points across STR, DEX, INT, VIT, WIS, and LUK. Each character card owns its allocation object and its own button handlers; clicking +/− updates only that card's values and remaining-points label. Race and calling bonuses are applied when the run begins; attributes cap at 30.
+Each of the four characters has an independent allocation object and its own wired plus/minus controls. Allocate eight bonus points across STR, DEX, INT, VIT, WIS, and LUK; race and calling bonuses are added at start. The party HUD reflects each character's own attributes, HP, and level.
 
-## World/start errors
+Movement is tile-based and cardinal only: W/S move forward/back and A/D turn by 90 degrees; Q/E strafe to the adjacent cardinal tile. The grid and renderer share the explicitly declared `dungeon`/`world` state, keeping generation, collision, and rendering in sync.
 
-The dungeon has a single declared state (`dungeon`), with `world` deliberately aliased to the current dungeon grid every time a floor is generated. Rendering, collision checks, and minimap use that same grid, preventing the previous undeclared-world reference. Startup checks required page elements before rendering.
-
-## Controls and audio
-
-W/S move, A/D turn, Q/E strafe, and C searches. Walking near an enemy starts a turn-based encounter. Audio is synthesized locally and starts from a user gesture, subject to browser autoplay restrictions; use the audio toggle if needed.
+Combat now displays visible enemy sprite cards (up to four enemies per encounter) and runs as a full party round: each living hero acts once, then enemies take their turns. Enemy actions are ordered to handle defensive setup, status effects, and recovery before attacks. Individual enemies retain behavior such as slimes guarding, bats applying poison, and wraiths healing at low health. Select a foe sprite to target it; heroes can attack, use skills/spells/items, defend, dodge, or revive.
 
 ## Verification
 
-Allocation controls capture the specific card in their event handlers, avoiding a shared loop variable. Grid state is initialized at declaration and reset with a synchronized `world = dungeon` alias. This repository editing environment does not provide an interactive browser runtime; please test the final click/visual flow in a modern browser.
+The stat controls close over their specific character card, so one member's clicks cannot alter another member's allocation. Enemy sprite cards are rendered from the active encounter list, and round advancement waits until every living party member has acted before resolving enemy turns. I can't run a browser session in this repository editing environment; please smoke-test the new combat HUD and controls in a modern browser.
