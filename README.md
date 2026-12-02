@@ -1,21 +1,23 @@
 # Gloamward — The Ninefold Descent
 
-A browser-based, first-person grid dungeon crawler. Open `index.html` in a modern browser with internet access for the Three.js renderer and fonts.
+A no-build, browser-based first-person dungeon crawler. Open `index.html` in a modern browser. The renderer and sound are implemented with Canvas and Web Audio APIs, with no external JavaScript modules required.
 
-## Ancestries and portraits
+## Start flow
 
-Dwarves and halflings have been removed and replaced with **Canines** and **Frogs**. Human, Elf, Tiefling, Avian, Orc, Canine, and Frog have independent stat and trap-sense profiles. Their portraits use separate, race-specific vector compositions rather than one human face with interchangeable accessories: the avian has a feathered crest and hooked beak, Tiefling has clearly defined swept horns and luminous eyes, Canines have a muzzle and upright ears, and Frogs have broad amphibian heads and protruding eyes. Male and female portrait illustrations vary in hair, face, and presentation. Non-binary characters can explicitly choose masculine or feminine portrait presentation. Racial features are drawn distinctly from hair so they remain legible.
+The title screen is visible on load. **Descend into the depths** opens the character creator; **Enter the depths** creates the four-person party and begins the game. The title and audio controls are ordinary DOM buttons wired by a non-module script, so the interface remains usable even if an external library/CDN is unavailable.
 
-The party HUD and character creator display four horizontally aligned columns with larger text. On narrower screens the creator scrolls horizontally. Flickering torch sconces decorate the side margins, and the 3D torchlight flickers in the dungeon.
+## Audio
 
-## Darker soundtrack
+The game attempts to initialize its ominous synthesized soundtrack on page load and retries on first pointer or keyboard interaction. Browsers often block audible autoplay until a user gesture, so click the audio toggle if necessary. Low drones, discordant bell tones, and heartbeat-like impacts vary between title, exploration, and battle. Combat actions also synthesize short effects locally.
 
-The synthesized title score uses a lower, more dissonant bass drone, irregular heartbeat-like percussion, detuned string tones, and ominous bell clusters. Exploration, battle, level-up, game-over, and individual Circle boss themes are generated with Web Audio. Browsers can block audible autoplay until a user gesture; the game attempts playback on page load and resumes at the first click or keypress.
+## Controls
 
-## Start and controls
+- **W/S** move, **A/D** turn, **Q/E** strafe.
+- **C** search when no enemy is close; walking near an enemy starts turn-based combat.
+- Choose Attack, Defend, Dodge, or Tonic in the combat panel.
 
-Choose **Descend into the depths**, build four heroes, then choose **Enter the depths**. Move with **W/S**, turn with **A/D**, strafe with **Q/E**, search with **C**, and disarm a sensed trap with **F**. Combat offers attacks, skills, spells, tonics, defense, dodge, and revival. A party wipe shows a run summary before returning to the title screen.
+The character creator offers seven ancestries—Human, Elf, Tiefling, Avian, Orc, Canine, and Frog—with race-specific portraits, gender selection, calling, and weapon choices. The first-person canvas ray-casts a small grid dungeon without external graphics dependencies.
 
-## Testing note
+## Reliability note
 
-The ancestry selector, character attribute builder, portrait presentation selector, and title-to-creator button are wired in `index.html`. The GitHub editing environment does not provide a browser runtime for visual/audio playback tests. Web Audio autoplay depends on the browser's user-gesture policy.
+The title/creator handlers and game script no longer depend on a Three.js ES-module import. If Web Audio autoplay is blocked by the browser, the first interaction resumes the music; this restriction is enforced by browser policy.
