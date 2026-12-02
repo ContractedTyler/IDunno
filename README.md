@@ -1,19 +1,19 @@
 # Gloamward — The Ninefold Descent
 
-Open `index.html` in a modern browser. This compact build uses plain Canvas and Web Audio APIs rather than imported modules.
+Open `index.html` in a modern browser. This build uses plain Canvas and Web Audio rather than external JavaScript modules.
 
-## Character creation and start
+## Character creation
 
-The title button opens a four-member creator synchronously. Each character has race, calling, weapon, gender, portrait, and **eight allocatable attribute points** (STR, DEX, INT, VIT, WIS, LUK). The plus and minus controls update the available-point count and enforce the eight-point budget. Clicking **Enter the depths** creates the party and starts a fresh run.
+The title button opens a four-member creator. Every character receives eight spendable bonus points across STR, DEX, INT, VIT, WIS, and LUK. The plus/minus controls update remaining points immediately and enforce the budget; base attributes include race and calling bonuses and cap at 30. Press **Enter the depths** to create the party and begin.
 
-## Fixed null-element startup issue
+## Startup fix
 
-All elements used during game initialization and start are checked at initialization, including the gold display that start/gameplay updates. The in-game gold element is now explicitly present in the HUD. Missing DOM elements surface a visible diagnostic rather than an unhelpful null-property error.
+The previous start failure came from assigning to `world` without declaring it in strict mode. The dungeon grid is now declared as `dungeon` at module scope and consistently used for generation, rendering, collision checks, and minimap display. The HUD gold node is explicitly present and checked. Creator stat controls are actual per-character buttons with direct listeners, so their values can be adjusted before starting.
 
-## Audio and controls
+## Controls and audio
 
-Audio starts from the title-button gesture where browser policy permits; use the audio toggle if needed. W/S move, A/D turn, Q/E strafe, and C searches. Combat begins when you approach an enemy.
+W/S move, A/D turn, Q/E strafe, and C searches. Walking near an enemy starts a turn-based encounter. Audio is synthesized locally and starts from a user gesture, subject to browser autoplay restrictions; use the audio toggle if needed.
 
 ## Verification
 
-The creator stat buttons are generated for every member; their handler adjusts that member's allocation and remaining points. Startup performs a required-element check before enabling the UI. A real browser test is still needed for device-specific Web Audio autoplay behavior.
+The undefined strict-mode `world` assignment has been eliminated, dungeon storage has one declared name, and required DOM nodes are checked before game initialization. This repository editing environment does not provide an interactive browser runtime, so the final visual/audio test must be done in a modern browser.
