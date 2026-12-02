@@ -4,11 +4,11 @@ Open `index.html` in a modern browser. This build uses plain Canvas and Web Audi
 
 ## Character creation
 
-The title button opens a four-member creator. Every character receives eight spendable bonus points across STR, DEX, INT, VIT, WIS, and LUK. The plus/minus controls update remaining points immediately and enforce the budget; base attributes include race and calling bonuses and cap at 30. Press **Enter the depths** to create the party and begin.
+The title button opens a four-member creator. Every character independently receives eight spendable bonus points across STR, DEX, INT, VIT, WIS, and LUK. Each character card owns its allocation object and its own button handlers; clicking +/− updates only that card's values and remaining-points label. Race and calling bonuses are applied when the run begins; attributes cap at 30.
 
-## Startup fix
+## World/start errors
 
-The previous start failure came from assigning to `world` without declaring it in strict mode. The dungeon grid is now declared as `dungeon` at module scope and consistently used for generation, rendering, collision checks, and minimap display. The HUD gold node is explicitly present and checked. Creator stat controls are actual per-character buttons with direct listeners, so their values can be adjusted before starting.
+The dungeon has a single declared state (`dungeon`), with `world` deliberately aliased to the current dungeon grid every time a floor is generated. Rendering, collision checks, and minimap use that same grid, preventing the previous undeclared-world reference. Startup checks required page elements before rendering.
 
 ## Controls and audio
 
@@ -16,4 +16,4 @@ W/S move, A/D turn, Q/E strafe, and C searches. Walking near an enemy starts a t
 
 ## Verification
 
-The undefined strict-mode `world` assignment has been eliminated, dungeon storage has one declared name, and required DOM nodes are checked before game initialization. This repository editing environment does not provide an interactive browser runtime, so the final visual/audio test must be done in a modern browser.
+Allocation controls capture the specific card in their event handlers, avoiding a shared loop variable. Grid state is initialized at declaration and reset with a synchronized `world = dungeon` alias. This repository editing environment does not provide an interactive browser runtime; please test the final click/visual flow in a modern browser.
