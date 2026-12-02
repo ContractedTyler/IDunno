@@ -1,23 +1,21 @@
 # Gloamward — The Ninefold Descent
 
-A no-build, browser-based first-person dungeon crawler. Open `index.html` in a modern browser. The renderer and sound are implemented with Canvas and Web Audio APIs, with no external JavaScript modules required.
+A no-build, first-person dungeon crawler. Open `index.html` in a modern browser. Rendering, controls, and audio use built-in Canvas and Web Audio APIs, without external JavaScript modules.
 
-## Start flow
+## Start flow and sound
 
-The title screen is visible on load. **Descend into the depths** opens the character creator; **Enter the depths** creates the four-person party and begins the game. The title and audio controls are ordinary DOM buttons wired by a non-module script, so the interface remains usable even if an external library/CDN is unavailable.
+The title screen is rendered immediately. Clicking **Descend into the depths** synchronously reveals the party creator and initializes/resumes the synthesized score from that same user gesture. Browser autoplay policies can prevent sound before the first interaction; the audio toggle retries the AudioContext. **Enter the depths** starts a four-character party and generates the dungeon. Any start error appears visibly on-screen and is logged to the browser console.
 
-## Audio
-
-The game attempts to initialize its ominous synthesized soundtrack on page load and retries on first pointer or keyboard interaction. Browsers often block audible autoplay until a user gesture, so click the audio toggle if necessary. Low drones, discordant bell tones, and heartbeat-like impacts vary between title, exploration, and battle. Combat actions also synthesize short effects locally.
+The score has a low, dissonant drone, irregular bell tones, and heartbeat-like bass. Music changes for the title, exploration, battles, and game over. Combat and search actions produce synthesized effects.
 
 ## Controls
 
 - **W/S** move, **A/D** turn, **Q/E** strafe.
-- **C** search when no enemy is close; walking near an enemy starts turn-based combat.
-- Choose Attack, Defend, Dodge, or Tonic in the combat panel.
+- Walking close to an enemy begins combat. Choose Attack, Defend, Dodge, or Tonic.
+- **C** searches when no enemy is nearby.
 
-The character creator offers seven ancestries—Human, Elf, Tiefling, Avian, Orc, Canine, and Frog—with race-specific portraits, gender selection, calling, and weapon choices. The first-person canvas ray-casts a small grid dungeon without external graphics dependencies.
+The creator provides four party slots, seven races (Human, Elf, Tiefling, Avian, Orc, Canine, Frog), gender and non-binary portrait presentation, four callings, and eight weapon choices. A party wipe shows a game-over summary and lets the player return to the title.
 
-## Reliability note
+## Verification
 
-The title/creator handlers and game script no longer depend on a Three.js ES-module import. If Web Audio autoplay is blocked by the browser, the first interaction resumes the music; this restriction is enforced by browser policy.
+The title and party buttons are wired with direct DOM listeners in a non-module script. Initialization and start errors are reported visibly. Audio is resumed from the title-button gesture to respect browser autoplay restrictions. A real browser playback test is still needed to verify device-specific audio policy and rendering.
