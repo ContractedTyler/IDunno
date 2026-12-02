@@ -1,22 +1,25 @@
 # Gloamward — The Ninefold Descent
 
-A browser-based, first-person, grid dungeon crawler. Open `index.html` in a modern browser with internet access (Three.js is loaded from a CDN). Start at the title screen, choose **Descend into the depths**, build four party members, and begin the run.
+A browser-based, first-person dungeon crawler. Open `index.html` in a modern browser with internet access (Three.js is loaded from a CDN).
 
-## Start and run flow
+## Visual updates
 
-The title button opens the character creator; **Enter the depths** starts a fresh run. The game synthesizes music and effects locally with Web Audio, so no sound assets need downloading. Browsers require a user gesture before audio can play: the first title-screen click unlocks the eerie title theme. Use the lower-right audio toggle to mute or resume.
+- Four party cards now sit in a horizontally scrolling row of columns, with larger labels and controls for easier reading.
+- Seven ancestries have original inline SVG portraits with distinct racial features. Male and female presentations use separate hairstyles/details; non-binary characters can choose between Practical and Regal portrait styles. Hair and race features are drawn in deliberate layers to keep ears, horns, beaks, and tusks visible.
+- Animated torch sconces flicker in the clear side margins of wider screens; the dungeon's camera torch also flickers.
 
-Music adapts between the title's deep bell/drone, dungeon exploration, combat, a level-up fanfare, nine individual Circle boss themes, and the game-over lament. Sound effects cover attacks by damage type, hits, blocks, dodges, traps, disarming, chests, items, healing, and death.
+## Music and browser autoplay
 
-A party wipe ends the encounter and run. The game-over screen summarizes floor reached, duration, steps, encounters, kills, chests, disarmed traps, items, gold, and each hero's final level and weapon mastery. **Return to title** clears the party and run state so a new party can be created.
+The score has been reshaped toward a darker, slower, lower-register sound: sub-bass drones, dissonant overtones, and resonant synthetic bell strikes for the title; exploration, battle, level-up, game-over, and nine individual boss themes remain adaptive. The game attempts to initialize the title score on page load. Modern browsers commonly block audible autoplay until a user gesture, so it retries on the first pointer or keyboard interaction and has a visible audio toggle.
 
-## Controls
+## Start and controls
 
-- **W / ↑**, **S / ↓** move; **A / D** turn; **Q / E** strafe.
-- **C** search a chest, merchant tile, or keyed Circle chamber.
-- **F** attempt to disarm a detected trap.
-- Select battle actions from the combat panel. Spend level-up points from each character's card.
+Choose **Descend into the depths**, build four heroes, then press **Enter the depths**. Move with **W/S**, turn with **A/D**, strafe with **Q/E**, search with **C**, and disarm a detected trap with **F**. Party wipes show a run summary and return to the title for a fresh company.
+
+## Core systems
+
+The character creator includes seven races, four callings, individual attributes and weapons. The randomly generated dungeon includes hidden traps, a floor key, enemy encounters, a locked Circle boss, and chance-based merchants. Nine bosses are selected independently of the floor order. Combat includes Slash, Bash, Pierce, and Magic damage, weapon mastery, individual combat XP, level-up stat points, status conditions, and turn-based party actions.
 
 ## Testing
 
-The title-to-creator-to-run and game-over-to-title transitions are wired to explicit button handlers, and keyboard movement is gated while menus are open. I could not launch a browser or run an automated browser test from the GitHub file-editing environment; please smoke-test in a modern browser with internet access, including enabling audio on the first click.
+The title-to-creator and creator-to-run controls are explicit buttons; movement is disabled behind title/creator/game-over overlays. The game is implemented as a browser ES module and was reviewed for the title overlay and party-creation flow. This environment does not provide a browser runtime, so I could not run an end-to-end visual/autoplay test; audible autoplay remains subject to each browser's user-gesture policy.
